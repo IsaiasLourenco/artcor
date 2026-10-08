@@ -1,6 +1,14 @@
 import { useState } from 'react'
 import './App.css'
 
+const WHATSAPP_NUMBER = '5519995581605'
+const WHATSAPP_MESSAGE =
+  'Olá! Vim pelo site da ARTCOR e gostaria de agendar um serviço.'
+
+const WHATSAPP_URL = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(
+  WHATSAPP_MESSAGE
+)}`
+
 function App() {
   const [position, setPosition] = useState(50)
 
@@ -33,9 +41,17 @@ function App() {
             de dirigir seu carro.
           </p>
 
-          <button className="hero-button">
-            AGENDAR SERVIÇO
-          </button>
+          <div className="contact-actions">
+            <a
+              href={WHATSAPP_URL}
+              className="contact-button"
+              target="_blank"
+              rel="noreferrer"
+            >
+              AGENDAR SERVIÇO
+            </a>
+          </div>
+
         </div>
 
         <div className="hero-scroll">
@@ -89,7 +105,7 @@ function App() {
             min="0"
             max="100"
             value={position}
-            onChange={(event) => setPosition(event.target.value)}
+            onChange={(event) => setPosition(Number(event.target.value))}
             aria-label="Comparar antes e depois"
           />
 
@@ -255,13 +271,14 @@ function App() {
             Agende seu serviço e descubra o que podemos fazer pelo seu veículo.
           </p>
 
-          <div className="contact-actions">
-            <a href="#" className="contact-button">
+          <div className="contact-actions hero-actions">
+            <a
+              href={WHATSAPP_URL}
+              className="contact-button"
+              target="_blank"
+              rel="noreferrer"
+            >
               AGENDAR SERVIÇO
-            </a>
-
-            <a href="#" className="contact-link">
-              FALAR NO WHATSAPP ↗
             </a>
           </div>
 
